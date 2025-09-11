@@ -8,6 +8,7 @@ import SettingPage from "./Pages/SettingPage";
 import ProfilePage from "./Pages/ProfilePage";
 import { userAuthStore } from "./store/userAuthStore";
 import { Loader } from "lucide-react";
+import {Toaster} from 'react-hot-toast';
 
 const App = () => {
   const { authUser, checkAuth, isCheckingAuth } = userAuthStore();
@@ -17,12 +18,12 @@ const App = () => {
   }, [checkAuth]);
   console.log({ authUser });
 
-  if (!isCheckingAuth && !authUser)
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <Loader className="size-10 animate-spin" />
-      </div>
-    );
+  // if (!isCheckingAuth && !authUser)
+  //   return (
+  //     <div className="flex items-center justify-center h-screen">
+  //       <Loader className="size-10 animate-spin" />
+  //     </div>
+  //   );
 
   return (
     <div>
@@ -46,6 +47,8 @@ const App = () => {
           element={authUser ? <ProfilePage /> : <Navigate to="/login" />}
         />
       </Routes>
+
+      <Toaster />
     </div>
   );
 };

@@ -8,6 +8,6 @@ authRoute.post('/signup',signUp);
 authRoute.post('/login',signIn);
 authRoute.post('/logout',logout);
 
-authRoute.post('/update-profile',protectRoute,updateProfile);
+authRoute.put('/update-profile',protectRoute,updateProfile);
 authRoute.get('/check',protectRoute,checkAuth);
 export default authRoute;
