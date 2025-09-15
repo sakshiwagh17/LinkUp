@@ -1,14 +1,24 @@
-import React from 'react'
+import React from "react";
+import { useChatStore } from "../store/useChatStore.js";
+import SideBar from "../component/SideBar.jsx";
+import NoChatSelected from "../component/NoChatSelected.jsx";
+import ChatContainer from "../component/ChatContainer.jsx";
 
 const Homepage = () => {
+  const { selectedUser } = useChatStore();
   return (
-    <div>Homepage
-        <div className="p-4 bg-blue-500 text-white">
-  Hello Tailwind
-</div>
+    <div className="h-screen bg-base-200">
+      <div className="flex items-center justify-center pt-20 px-4">
+        <div className="bg-base-100 rounded-lg shadow-cl w-full max-w-6xl h-[calc(100vh-8rem)]">
+          <div className="flex h-full rounded-lg overflow-hidden"></div>
 
+          <SideBar />
+
+          {!selectedUser ? <NoChatSelected /> : <ChatContainer />}
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Homepage
+export default Homepage;
